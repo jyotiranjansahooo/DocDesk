@@ -4,9 +4,9 @@
   "description": "",
   "main": "server.ts",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
+    "dev": "tsx watch server.ts",
     "build": "tsc",
-    "start": "nodemon dist/server.ts"
+    "start": "nodemon server.ts"
   },
   "keywords": [],
   "author": "",
