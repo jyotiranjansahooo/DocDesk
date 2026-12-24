@@ -1,13 +1,14 @@
-import mongoose, { Schema, Document, Types } from "mongoose";
 
-export type userRole = "user" | "doctor" | "admin";
+import mongoose, { Schema, Document } from "mongoose";
+
+export type UserRole = "patient" | "doctor" | "admin";
 
 export interface IUser extends Document {
   name: string;
   email: string;
-  phone: Number;
+  phone: string;
   password: string;
-  role: userRole;
+  role: UserRole;
   avatar?: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
@@ -25,8 +26,8 @@ const userSchema = new Schema<IUser>(
       trim: true,
       minlength: 2,
       maxlength: 50,
-      lowercase: true,
     },
+
     email: {
       type: String,
       required: true,
@@ -34,15 +35,27 @@ const userSchema = new Schema<IUser>(
       lowercase: true,
       trim: true,
     },
-    phone: { type: Number, required: true, unique: true, trim: true },
+
+    phone: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
+
     password: {
       type: String,
       required: true,
-      trim: true,
-      minlength: 6,
-      maxlength: 8,
+      select: false,
     },
-    role: { type: String, default: "user" },
+
+    role: {
+      type: String,
+      enum: ["patient", "doctor", "admin"],
+      default: "patient",
+      required: true,
+    },
+
     avatar: {
       type: String,
       default: "",
@@ -52,10 +65,12 @@ const userSchema = new Schema<IUser>(
       type: Boolean,
       default: false,
     },
+
     isPhoneVerified: {
       type: Boolean,
       default: false,
     },
+
     isActive: {
       type: Boolean,
       default: true,
@@ -65,9 +80,11 @@ const userSchema = new Schema<IUser>(
       type: Date,
     },
   },
-  { timestamps: true },
+  {
+    timestamps: true,
+  }
 );
 
-const User= mongoose.model<IUser>("user", userSchema);
+const User = mongoose.model<IUser>("User", userSchema);
 
 export default User;
