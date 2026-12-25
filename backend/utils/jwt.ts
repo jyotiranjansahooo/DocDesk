@@ -27,30 +27,34 @@ const getRefreshSecret = (): string => {
   return secret;
 };
 
+type TokenType = "access" | "refresh";
+
 export const generateToken = (
   userId: string,
   role: UserRole,
-  tokenType: "access",
+  tokenType: TokenType,
 ): string => {
-  const payload = { userId, role, tokenType: "access" };
-  return jwt.sign(payload, getAccessSecret(), {
-    expiresIn: "15m",
-  });
+  const payload = {
+    userId,
+    role,
+    tokenType,
+  };
+
+  const secret =
+    tokenType === "access"
+      ? getAccessSecret()
+      : getRefreshSecret();
+
+  const expiresIn = tokenType === "access" ? "15m" : "7d";
+
+  return jwt.sign(payload, secret, { expiresIn });
 };
 
 export const generateRefreshToken = (
   userId: string,
   role: UserRole,
 ): string => {
-  const payload = {
-    userId,
-    role,
-    tokenType: "refresh",
-  };
-
-  return jwt.sign(payload, getRefreshSecret(), {
-    expiresIn: "7d",
-  });
+  return generateToken(userId, role, "refresh");
 };
 
 //verifyAccessToken
