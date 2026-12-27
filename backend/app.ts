@@ -1,6 +1,6 @@
-
 import express from "express";
 import userRoutes from "./routes/user.route.js";
+import { errorMiddleware } from "./middleware/error.middleware.js";
 
 const app = express();
 
@@ -24,5 +24,14 @@ app.get("/health", (_req, res) => {
     message: "Server is running",
   });
 });
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.originalUrl}`,
+  });
+});
+
+app.use(errorMiddleware);
 
 export default app;
