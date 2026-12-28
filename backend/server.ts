@@ -1,4 +1,3 @@
-
 import dotenv from "dotenv";
 import app from "./app.js";
 import { connectDB, disconnectDB } from "./config/db.js";
@@ -52,7 +51,6 @@ const startServer = async () => {
 
     process.once("SIGINT", () => void shutdown("SIGINT"));
     process.once("SIGTERM", () => void shutdown("SIGTERM"));
-
   } catch (error) {
     console.error("Server startup failed:", error);
     process.exit(1);
